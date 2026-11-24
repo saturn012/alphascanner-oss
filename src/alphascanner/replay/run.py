@@ -57,7 +57,8 @@ def replay(conn: sqlite3.Connection, cfg: dict[str, Any]) -> dict[str, Any]:
                 "SELECT ts, price FROM prices WHERE chain=? AND ca=? AND ts>? ORDER BY ts",
                 (e["chain"], e["ca"], tick["ts"]))]
             sell = "honeypot" if e["honeypot"] == "bad" else None
-            res = simulate(tick["price"] * slip, path or [(tick["ts"], tick["price"])], rule, sell)
+            res = simulate(tick["price"] * slip, path or [(tick["ts"], tick["price"])], rule, sell,
+                           t0=tick["ts"])
             if res is None:
                 continue
             records.append(dict(r=res["r"], opened_at=tick["ts"], censored=res["censored"]))

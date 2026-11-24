@@ -167,17 +167,18 @@ class ExitState:
 
 
 def simulate(pin: float, path: list[tuple[int, float]], rule: dict[str, Any],
-             sellability: str | None = None) -> dict[str, Any] | None:
+             sellability: str | None = None, t0: int | None = None) -> dict[str, Any] | None:
     """Outcome of one trade. ``pin`` already includes entry slippage.
 
     Returns ``dict(r, status, censored, exit_ts, exits)``; ``r`` is a fraction
-    (0.15 = +15 %). ``None`` if the path is empty.
+    (0.15 = +15 %). ``None`` if the path is empty. ``t0`` is the entry time the timeout
+    counts from (defaults to the first observation).
     """
     if sellability == "honeypot":
         return dict(r=-1.0, status=STATUS_HONEYPOT, censored=False, exit_ts=None, exits=[])
     if not path:
         return None
-    st = ExitState(pin=pin, rule=rule)
+    st = ExitState(pin=pin, rule=rule, t0=t0)
     for at, p in path:
         if st.step(at, p):
             break

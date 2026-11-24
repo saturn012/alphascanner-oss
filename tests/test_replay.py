@@ -38,6 +38,12 @@ def test_state_roundtrip_gives_same_result():
     assert st.r == pytest.approx(whole["r"])
 
 
+def test_timeout_counts_from_entry():
+    rule = dict(timeout=100, stop=0.5, targets=[[2.0, 1.0]], exit_mult=1.0, fill="level")
+    res = simulate(1.0, [(150, 3.0)], rule, t0=0)
+    assert res["status"] == "end" and res["exits"] == []
+
+
 def test_clean_bad_ticks_removes_point_glitch_only():
     path = [(1, 1.0), (2, 50.0), (3, 1.0), (4, 1.1)]
     clean, removed = clean_bad_ticks(path)

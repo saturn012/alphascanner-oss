@@ -1,0 +1,11 @@
+[Unit]
+Description=AlphaScanner: one Telegram collection + parse pass
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=alphascanner
+WorkingDirectory=/opt/alphascanner
+EnvironmentFile=-/etc/alphascanner.env
+ExecStart=/opt/alphascanner/.venv/bin/alphascanner --config configs/config.json collect
+ExecStartPost=/opt/alphascanner/.venv/bin/alphascanner --config configs/config.json parse

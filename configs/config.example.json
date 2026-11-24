@@ -1,0 +1,35 @@
+{
+  "database": "data/alphascanner.db",
+  "telegram": {
+    "api_id": "",
+    "api_hash": "",
+    "session_path": "data/telegram",
+    "initial_backfill_hours": 24,
+    "per_chat_limit": 500
+  },
+  "sources": [
+    {"chat": "", "key": "source_a", "category": "callers"},
+    {"chat": "", "key": "source_b", "category": "bot_feed"}
+  ],
+  "parser": {"known_bots": ["example_bot"], "default_chain": null},
+  "scoring": {"max_snapshot_lag_seconds": 900, "active_chains": ["bsc", "base", "ethereum"]},
+  "paper": {
+    "run_id": "paper-1",
+    "usd_per_trade": 10.0,
+    "entry_slippage": 1.028,
+    "max_price_age_seconds": 120,
+    "routes": ["watch_candidate", "promotion_review"],
+    "control_min_liquidity_usd": 8000,
+    "rule": {"name": "trail", "activate": 1.5, "trail": 0.2, "stop": 0.6, "timeout_hours": 72}
+  },
+  "exec": {
+    "enabled": false,
+    "provider": "dry_run",
+    "kill_switch_path": "data/EXEC_STOP",
+    "min_position_usd": 2.0,
+    "max_position_usd": 5.0,
+    "max_daily_usd": 50.0,
+    "max_open_positions": 5,
+    "max_price_impact": 0.05
+  }
+}

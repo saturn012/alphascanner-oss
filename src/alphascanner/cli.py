@@ -34,7 +34,9 @@ def _import_snapshots(conn, path: str) -> int:
 
 def _import_prices(conn, path: str) -> int:
     with open(path, encoding="utf-8") as fh:
-        rows = [(r["chain"], r["ca"], int(r["ts"]), float(r["price"])) for r in csv.DictReader(fh)]
+        rows = [(r["chain"].lower(), normalize_ca(r["ca"]), int(r["ts"]), float(r["price"]))
+                for r in csv.DictReader(fh)]
+    rows = [r for r in rows if r[3] > 0]  # a non-positive price is a feed error, never a tick
     conn.executemany("INSERT OR IGNORE INTO prices(chain, ca, ts, price) VALUES (?, ?, ?, ?)", rows)
     conn.commit()
     return len(rows)

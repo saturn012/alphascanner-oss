@@ -33,7 +33,7 @@ def select_entries(conn: sqlite3.Connection, cfg: dict[str, Any]) -> dict[str, l
 
 def entry_tick(conn: sqlite3.Connection, chain: str, ca: str, at: int, max_age: int):
     return conn.execute(
-        "SELECT ts, price FROM prices WHERE chain=? AND ca=? AND ts>=? AND ts<=? ORDER BY ts LIMIT 1",
+        "SELECT ts, price FROM prices WHERE chain=? AND ca=? AND ts>=? AND ts<=? AND price>0 ORDER BY ts LIMIT 1",
         (chain, ca, at, at + max_age),
     ).fetchone()
 

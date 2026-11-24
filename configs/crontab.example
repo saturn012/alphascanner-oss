@@ -1,0 +1,2 @@
+# m h dom mon dow  command  (paths are placeholders)
+*/5 * * * * cd /opt/alphascanner && .venv/bin/alphascanner --config configs/config.json collect && .venv/bin/alphascanner --config configs/config.json parse >> data/collect.log 2>&1

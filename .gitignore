@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# runtime state: never commit
+data/
+*.db
+*.db-wal
+*.db-shm
+*.session
+*.session-journal
+configs/*.json
+!configs/*.example.json
+.env
+.privacy-denylist.txt
+out/

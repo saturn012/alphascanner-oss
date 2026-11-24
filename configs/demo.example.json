@@ -1,0 +1,6 @@
+{
+  "database": "out/demo/alphascanner.db",
+  "sources": [],
+  "paper": {"run_id": "paper-demo"},
+  "exec": {"enabled": false}
+}

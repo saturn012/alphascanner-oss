@@ -57,6 +57,9 @@ class PaperTrader:
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (self.run_id, grp, e["candidate_id"], e["chain"], e["ca"], e["decided_at"], tick["ts"],
                      pin, self.usd, sell, json.dumps(state.to_dict())))
+                if sell == "honeypot":  # unsellable: -100 % at once, as in replay
+                    pid = self.conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+                    self._close(pid, state, tick["ts"], "honeypot", -1.0)
                 opened += 1
         self.conn.commit()
         return {"opened": opened, "refused_stale_price": refused}
@@ -92,6 +95,9 @@ class PaperTrader:
                                  (self.run_id,)).fetchall()
         for row in rows:
             state = ExitState.from_dict(json.loads(row["state_json"]))
+            if row["sellability"] == "honeypot":
+                self._close(row["id"], state, row["opened_at"], "honeypot", -1.0)
+                continue
             if state.last is None:
                 state.last = row["entry_price"] / self.slip
             state.finish()

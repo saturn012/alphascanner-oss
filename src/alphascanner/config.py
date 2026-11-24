@@ -74,7 +74,11 @@ def load(path: str | os.PathLike[str] | None = None) -> dict[str, Any]:
     cfg = copy.deepcopy(DEFAULTS)
     if path:
         with open(path, encoding="utf-8") as fh:
-            cfg = _merge(cfg, json.load(fh))
+            user = json.load(fh)
+        cfg = _merge(cfg, user)
+        if "rule" in (user.get("paper") or {}):
+            # an exit rule is replaced as a whole: keys of the default rule do not apply to others
+            cfg["paper"]["rule"] = copy.deepcopy(user["paper"]["rule"])
     for (section, key), env in ENV_OVERRIDES.items():
         if os.environ.get(env):
             cfg[section][key] = os.environ[env]

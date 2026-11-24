@@ -23,6 +23,8 @@ def test_score_uses_first_timely_snapshot_only(conn, cfg):
     # a snapshot taken too late (outcome already visible) must be ignored
     conn.execute("INSERT INTO snapshots(candidate_id, ts, source, liquidity_usd, honeypot) VALUES (1, 5000, 't', 99999, 'ok')")
     conn.commit()
+    assert score_all(conn, cfg, now=1500) == {"pending": 1}
+    assert conn.execute("SELECT count(*) FROM scores").fetchone()[0] == 0
     assert score_all(conn, cfg) == {"no_send": 1}
     row = conn.execute("SELECT reasons_json FROM scores").fetchone()
     assert "NO_TIMELY_SNAPSHOT" in row["reasons_json"]

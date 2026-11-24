@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import time
 from typing import Any
 
 RULE_VERSION = "score-v2-oss"
@@ -124,7 +125,10 @@ def decision_snapshot(conn: sqlite3.Connection, candidate: sqlite3.Row, max_lag:
     ).fetchone()
 
 
-def score_all(conn: sqlite3.Connection, cfg: dict[str, Any]) -> dict[str, int]:
+def score_all(conn: sqlite3.Connection, cfg: dict[str, Any], now: int | None = None) -> dict[str, int]:
+    """Score every unscored candidate. A candidate without a snapshot is left unscored
+    until its snapshot window (``first_seen_ts + max lag``) has passed."""
+    now = int(time.time()) if now is None else now
     sc = cfg["scoring"]
     max_lag = int(sc.get("max_snapshot_lag_seconds") or 900)
     active = sc.get("active_chains")
@@ -135,6 +139,9 @@ def score_all(conn: sqlite3.Connection, cfg: dict[str, Any]) -> dict[str, int]:
     ).fetchall()
     for cand in todo:
         snap = decision_snapshot(conn, cand, max_lag)
+        if snap is None and now <= cand["first_seen_ts"] + max_lag:
+            routes["pending"] = routes.get("pending", 0) + 1
+            continue
         if snap is None:
             q = a = 0.0
             c = 5.0

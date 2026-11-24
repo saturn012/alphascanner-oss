@@ -98,7 +98,7 @@ To reproduce that setup, give any agent read-only access to the database file
 (for example a copy, or `sqlite3 'file:data/alphascanner.db?mode=ro'`) and the
 `docs/` folder. Keep the agent away from the Telegram session file and from any
 execution keys. One lesson from the project: an LLM-driven paper fund was tested
-like any other rule and lost money too (see RESULTS.md, A216).
+like any other rule and lost money too (see RESULTS.md, "LLM paper fund").
 
 ## 6. Scheduling (cron or systemd)
 

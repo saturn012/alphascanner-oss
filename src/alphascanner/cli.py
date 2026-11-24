@@ -9,6 +9,7 @@ import sys
 
 from . import config as config_mod
 from .db import connect
+from .parser.calls import normalize_ca
 
 
 def _import_snapshots(conn, path: str) -> int:
@@ -16,7 +17,7 @@ def _import_snapshots(conn, path: str) -> int:
     with open(path, encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             cand = conn.execute("SELECT id FROM candidates WHERE chain=? AND ca=?",
-                                (row["chain"], row["ca"])).fetchone()
+                                (row["chain"].lower(), normalize_ca(row["ca"]))).fetchone()
             if not cand:
                 continue
             conn.execute(

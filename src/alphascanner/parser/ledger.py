@@ -42,8 +42,12 @@ def parse_new_messages(conn: sqlite3.Connection, default_chain: str | None = Non
                 elif row["ts"] < existing["first_seen_ts"]:
                     # late-arriving older message: first-call time moves earlier, never later
                     conn.execute(
-                        "UPDATE candidates SET first_seen_ts=?, first_chat_key=?, first_caller=? WHERE id=?",
-                        (row["ts"], row["chat_key"], row["sender_name"], existing["id"]),
+                        "UPDATE mentions SET is_first=0 WHERE chain=? AND ca=? AND is_first=1", (call.chain, call.ca)
+                    )
+                    conn.execute(
+                        """UPDATE candidates SET first_seen_ts=?, first_chat_key=?, first_caller=?,
+                               ticker=COALESCE(?, ticker) WHERE id=?""",
+                        (row["ts"], row["chat_key"], row["sender_name"], call.ticker, existing["id"]),
                     )
                     is_first = 1
             cur = conn.execute(

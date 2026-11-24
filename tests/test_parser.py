@@ -42,6 +42,17 @@ def test_first_human_mention_is_the_call(conn):
     assert parse_new_messages(conn)["mentions"] == 0
 
 
+def test_late_older_call_becomes_the_only_first(conn):
+    insert_message(conn, RawMessage("chat_a", 1, 500, f"$LATE {CA} on bsc", sender_name="caller_01"))
+    parse_new_messages(conn)
+    insert_message(conn, RawMessage("chat_b", 7, 100, f"$EARLY {CA} on bsc", sender_name="caller_02"))
+    parse_new_messages(conn)
+    firsts = conn.execute("SELECT chat_key FROM mentions WHERE is_first=1").fetchall()
+    assert [r["chat_key"] for r in firsts] == ["chat_b"]
+    cand = conn.execute("SELECT * FROM candidates").fetchone()
+    assert (cand["first_seen_ts"], cand["ticker"], cand["first_caller"]) == (100, "EARLY", "caller_02")
+
+
 def test_insert_is_append_only(conn):
     assert insert_message(conn, RawMessage("chat_a", 1, 100, "first"))
     assert not insert_message(conn, RawMessage("chat_a", 1, 100, "edited later"))

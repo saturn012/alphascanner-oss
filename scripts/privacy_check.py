@@ -79,7 +79,8 @@ def scan(files: list[Path]) -> list[tuple[str, str, int, str]]:
                         continue
                     if name == "evm_addr" and synthetic_addr(m.group(0)):
                         continue
-                    findings.append((name, rel, n, m.group(0)[:60]))
+                    snippet = "<redacted secret>" if name == "secret" else m.group(0)[:60]
+                    findings.append((name, rel, n, snippet))
             if deny_re:
                 for _m in deny_re.finditer(line):
                     findings.append(("denylist", rel, n, "<redacted term>"))

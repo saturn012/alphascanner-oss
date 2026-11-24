@@ -57,3 +57,8 @@ def test_insert_is_append_only(conn):
     assert insert_message(conn, RawMessage("chat_a", 1, 100, "first"))
     assert not insert_message(conn, RawMessage("chat_a", 1, 100, "edited later"))
     assert conn.execute("SELECT text FROM messages").fetchone()["text"] == "first"
+
+
+def test_default_chain_is_lowercased():
+    calls = extract_calls("0x" + "ab" * 20, default_chain="BSC")
+    assert calls[0].chain == "bsc"

@@ -107,7 +107,7 @@ def extract_calls(text: str, default_chain: str | None = None) -> list[Call]:
         if ca in seen:
             continue
         seen.add(ca)
-        chain = chain_hint if chain_hint and chain_hint != "solana" else (default_chain or "evm")
+        chain = chain_hint if chain_hint and chain_hint != "solana" else (default_chain or "evm").lower()
         calls.append(Call(chain=chain, ca=ca, ticker=ticker))
     stripped = RE_EVM.sub(" ", re.sub(r"0x[a-fA-F0-9]{41,}", " ", text))
     for raw in RE_SOL.findall(stripped):

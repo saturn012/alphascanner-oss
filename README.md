@@ -64,9 +64,16 @@ To run against your own Telegram sources, see [docs/SETUP.md](docs/SETUP.md).
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md): pre-registration, outcome baselines, look-ahead traps
 - [docs/RESULTS.md](docs/RESULTS.md): the negative result, with numbers
 - [docs/PRUNED.md](docs/PRUNED.md): what was left out of this public copy and why
+- [CHANGELOG.md](CHANGELOG.md): release notes
 
 ## Status
 
 Archived research. The public copy is a clean re-implementation of the parts that
 are useful on their own; the private live pipeline, the list of source chats and all
-collected data are not included. License: not chosen yet (see `LICENSE.todo`).
+collected data are not included.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 AlphaScanner contributors.
+The license covers the code and documentation; it is not financial advice and
+comes with no warranty.

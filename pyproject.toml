@@ -7,6 +7,7 @@ name = "alphascanner"
 version = "0.1.0"
 description = "Telegram crypto-call collector, parser, scorer, paper trader and replay harness. Research code; no edge was found."
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
 

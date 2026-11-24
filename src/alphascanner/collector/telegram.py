@@ -22,6 +22,7 @@ import os
 import sqlite3
 import time
 from contextlib import contextmanager
+from pathlib import Path
 from typing import Any
 
 from ..db import get_state, set_state
@@ -52,9 +53,15 @@ def session_lock(session_path: str):
     except BlockingIOError as exc:
         fh.close()
         raise RuntimeError(f"another collector holds {lock_path}") from exc
+    old_umask = os.umask(0o077)  # the session file is a login credential
     try:
         yield
     finally:
+        os.umask(old_umask)
+        for suffix in (".session", ".session-journal"):
+            p = Path(session_path + suffix)
+            if p.exists():
+                p.chmod(0o600)
         fcntl.flock(fh, fcntl.LOCK_UN)
         fh.close()
 

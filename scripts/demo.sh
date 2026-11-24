@@ -2,6 +2,8 @@
 # Offline demo on synthetic data: no Telegram, no network, no secrets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# the demo must never touch a real database, session or execution switch
+unset ALPHASCANNER_DB ALPHASCANNER_TG_API_ID ALPHASCANNER_TG_API_HASH ALPHASCANNER_TG_SESSION ALPHASCANNER_ENABLE_LIVE
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 PY="${PYTHON:-python3}"
 CFG=configs/demo.example.json

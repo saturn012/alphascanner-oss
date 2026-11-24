@@ -49,7 +49,7 @@ class PaperTrader:
                     refused += 1  # stale_price: no fresh price at decision time
                     continue
                 pin = tick["price"] * self.slip
-                state = ExitState(pin=pin, rule=self.rule, t0=tick["ts"])
+                state = ExitState.at_entry(pin, self.rule, tick["ts"], tick["price"])
                 sell = "honeypot" if e["honeypot"] == "bad" else "unknown"
                 self.conn.execute(
                     """INSERT INTO paper_positions(run_id, grp, candidate_id, chain, ca, signal_ts, opened_at,

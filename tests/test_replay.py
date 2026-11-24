@@ -40,8 +40,9 @@ def test_state_roundtrip_gives_same_result():
 
 def test_timeout_counts_from_entry():
     rule = dict(timeout=100, stop=0.5, targets=[[2.0, 1.0]], exit_mult=1.0, fill="level")
-    res = simulate(1.0, [(150, 3.0)], rule, t0=0)
+    res = simulate(1.0, [(150, 3.0)], rule, entry=(0, 1.0))
     assert res["status"] == "end" and res["exits"] == []
+    assert abs(res["r"]) < 1e-9  # gap past the timeout: marked to the entry price, not dropped
 
 
 def test_clean_bad_ticks_removes_point_glitch_only():

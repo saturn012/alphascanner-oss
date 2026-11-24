@@ -165,20 +165,27 @@ class ExitState:
     def from_dict(cls, d: dict[str, Any]) -> ExitState:
         return cls(**d)
 
+    @classmethod
+    def at_entry(cls, pin: float, rule: dict[str, Any], ts: int, price: float) -> ExitState:
+        """State opened on the entry tick: the timeout counts from ``ts`` and a position
+        with no usable later tick is marked to the entry price."""
+        return cls(pin=pin, rule=rule, t0=ts, peak=price, last=price, last_ts=ts)
+
 
 def simulate(pin: float, path: list[tuple[int, float]], rule: dict[str, Any],
-             sellability: str | None = None, t0: int | None = None) -> dict[str, Any] | None:
+             sellability: str | None = None,
+             entry: tuple[int, float] | None = None) -> dict[str, Any] | None:
     """Outcome of one trade. ``pin`` already includes entry slippage.
 
     Returns ``dict(r, status, censored, exit_ts, exits)``; ``r`` is a fraction
-    (0.15 = +15 %). ``None`` if the path is empty. ``t0`` is the entry time the timeout
-    counts from (defaults to the first observation).
+    (0.15 = +15 %). ``None`` if the path is empty. ``entry`` is the raw entry tick
+    ``(ts, price)``; the timeout counts from it (default: the first observation).
     """
     if sellability == "honeypot":
         return dict(r=-1.0, status=STATUS_HONEYPOT, censored=False, exit_ts=None, exits=[])
     if not path:
         return None
-    st = ExitState(pin=pin, rule=rule, t0=t0)
+    st = ExitState.at_entry(pin, rule, *entry) if entry else ExitState(pin=pin, rule=rule)
     for at, p in path:
         if st.step(at, p):
             break

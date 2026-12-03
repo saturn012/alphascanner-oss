@@ -3,10 +3,10 @@
 Research tooling that reads crypto "calls" (token contract addresses posted in
 Telegram chats), scores them, paper-trades them and replays the outcomes.
 
-**Bottom line: 4 months, no edge found. This repository is mostly about how we
-measured that.** Over the project, no selection rule, caller, chat, LLM agent or
-exit strategy produced a result that survived a pre-registered, look-ahead-free
-check. The final forward paper fund lost **−36.7 %** ($1000 → $633); every
+**Bottom line: about 5.5 months, no edge found, project frozen on 2026-12-01.
+This repository is mostly about how we measured that.** Over the project, no
+selection rule, caller, chat, wallet list, LLM agent or exit strategy produced a
+result that survived a pre-registered, look-ahead-free check. The final forward paper fund lost **−36.7 %** ($1000 → $633); every
 baseline it was compared against lost money too. See [docs/RESULTS.md](docs/RESULTS.md).
 
 > **Not financial advice.** This is research code published as a negative result.
@@ -66,11 +66,22 @@ To run against your own Telegram sources, see [docs/SETUP.md](docs/SETUP.md).
 - [docs/PRUNED.md](docs/PRUNED.md): what was left out of this public copy and why
 - [CHANGELOG.md](CHANGELOG.md): release notes
 
+## Timeline
+
+| When (2026) | What happened |
+|---|---|
+| June | Telegram collection and the candidate pipeline start |
+| September | Paper trading with realistic fills; first "edges" turn out to be look-ahead and candle artefacts; pre-registration becomes mandatory |
+| October | Tick replay of all exit rules (all negative); the only positive slice fails on 597 untouched positions; side studies (large caps, wallet copying, funding spread) close without a result |
+| 28–31 October | An LLM agent runs a paper fund: $1000 → $633 (−36.7 %), worse than "buy everything liquid" |
+| 1 December | Last 4-week forward run: −8.85 % → collection and paper trading frozen |
+
 ## Status
 
-Archived research. The public copy is a clean re-implementation of the parts that
-are useful on their own; the private live pipeline, the list of source chats and all
-collected data are not included.
+Frozen on 2026-12-01; archived research, no further work planned. See
+[Why it stopped](docs/RESULTS.md#why-it-stopped). The public copy is a clean
+re-implementation of the parts that are useful on their own; the private live
+pipeline, the list of source chats and all collected data are not included.
 
 ## License
 

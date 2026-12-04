@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 (2026-12-04)
+
+Documentation only: the end of the story.
+
+- `docs/RESULTS.md`: results of the last tests (large-cap tokens, wallet copying,
+  funding spread, launch-check coverage), the outcome-series warning, the last
+  forward paper run and why the project was frozen on 2026-12-01.
+- `README.md`: timeline, frozen status; project length corrected to about 5.5 months.
+
 ## 0.1.0 (2026-11-24)
 
 First public release: a clean, English re-implementation of the AlphaScanner
